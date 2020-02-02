@@ -1,6 +1,6 @@
 Configuration is provided with `presets.json` and `config.json` files, where first one is supplied with program and may be changed from one update to another, while `config.json` is edited by you and can stay the same until told otherwise.
 
-View `config.template.json` to learn how to set profile which is used.
+Before starting first time you should copy `config.template.json` to `config.json`. Check out later one to set used profile, change calibration and create custom profiles.
 
 # Basic concepts
 
@@ -59,6 +59,26 @@ This profile provide constants that must exist in any profile you try to use. It
 ```
 
 This is a simple example of how complete profile may look like. It maps D-Pad, A, B and Home directly and correspond to WiiMote held vertically, so it isn't too useful and serves more like an example.
+
+## `Pointed away` profile
+
+```JSON5
+	"Pointed away": {
+		"basedOn": "Vertical",
+
+		"accel": {
+			"y": ["z", -1],
+			"z": ["y", 1]
+		},
+
+		"gyro": {
+			"y": ["x", 1],
+			"r": ["y", 1]
+		}
+	},
+```
+
+Corresponds to WiiMote being held horizontally while being pointed away from you. This could be useful for a variety of games, e.g. Splatoon. Being derived from `Vertical`, button mappings stay the same, so you still will likely have to change them by deriving from this profile.
 
 ## `Horizontal` profile
 
@@ -135,7 +155,7 @@ First, we easily disable D-Pad by inheriting from profile `Disable D-Pad` with h
 
 Second, obviously, it demonstrates how to setup joysticks. In this case D-Pad (in horizontal orientation) is mapped to left joystick.
 
-# Quick start
+# Quick start with custom profiles
 
 That's how a complete profile would look like:
 
@@ -206,6 +226,8 @@ That's how a complete profile would look like:
 ```
 
 It show all values which are extracted from profile, excluding ones stored in `base`. Apparently, all values here are also default ones :wink:.
+
+You should add profiles right after last comment in `config.json`.
 
 ## Button mapping
 
