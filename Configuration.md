@@ -15,7 +15,7 @@ Also, there is a bunch of global values which aren't bound to any profiles and a
 
 	"baseBuiltin": {
 		"ACCEL_GRAV_WII":	103,	// Gravitational acceleration (in raw data units)
-		"ACCEL_GRAV_REAL":	9.8,	// Gravitational acceleration (in m/s²)
+		"ACCEL_GRAV_REAL":	1,		// Gravitational acceleration (in Gs)
 		"GYRO_MAX_WII":		335160,	// Maximal rotation your MotionPlus can handle out (in raw data units)
 		"GYRO_MAX_REAL":	1860,	// Maximal rotation your MotionPlus can handle out (deg/s)
 	},
@@ -113,7 +113,7 @@ While this profile is useless by itself and doesn't inherit from `base` profile,
 ## `Horizontal with left joystick` profile
 ```JSON5
 	"Horizontal with left joystick": {
-		"basedOn": ["Disable D-Pad", "horizontal"],
+		"basedOn": ["Disable D-Pad", "Horizontal"],
 		"keys": {
 			"leftjoy": {
 				"x": {
@@ -131,7 +131,7 @@ While this profile is useless by itself and doesn't inherit from `base` profile,
 
 This profile demonstrate a lot of features.
 
-First, we easily disable D-Pad by inheriting from profile `disableDPad` with highest priority, overriding values that are defined in `horizontal`.
+First, we easily disable D-Pad by inheriting from profile `Disable D-Pad` with highest priority, overriding values that are defined in `Horizontal`.
 
 Second, obviously, it demonstrates how to setup joysticks. In this case D-Pad (in horizontal orientation) is mapped to left joystick.
 
