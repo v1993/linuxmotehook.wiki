@@ -80,6 +80,23 @@ This is a simple example of how complete profile may look like. It maps D-Pad, A
 
 Corresponds to WiiMote being held horizontally while being pointed away from you. This could be useful for a variety of games, e.g. Splatoon. Being derived from `Vertical`, button mappings stay the same, so you still will likely have to change them by deriving from this profile.
 
+## `Dolphin` profile
+
+```JSON5
+	"Dolphin": {
+		"basedOn": "Pointed away",
+
+		"keys": {
+			"L1": "minus",
+			"R1": "plus",
+			"L2": "one",
+			"R2": "two"
+		}
+	},
+```
+
+This one is specifically intended as plug-and-play profile for Dolphin emulator, matching its orientation and default button mapping. Please note that it isn't nearly the best way to connect wiimote to Dolphin, but still may be useful in some situations.
+
 ## `Horizontal` profile
 
 ```JSON5
